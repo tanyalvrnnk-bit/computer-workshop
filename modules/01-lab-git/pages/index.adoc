@@ -89,9 +89,40 @@ description: <Тут напишите какое-то описание>
 
 == Добавьте сделанные изменения к будущему коммиту
 
+Сначала посмотрите состояние репозитория
+
+[source,shell]
+----
+git status
+----
+
+Вы должны увидеть что-то подобное
+
+[source,text]
+----
+On branch config
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        _config.yml
+
+nothing added to commit but untracked files present (use "git add" to track)
+----
+
+Теперь выполните
+
 [source, shell]
 ----
 git add _config.yml
+----
+
+Снова выполните `git status`, и вы увидите, что файл подготовлен к коммиту
+
+[source,text]
+----
+On branch config
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   _config.yml
 ----
 
 == Посмотрите изменения, которые войдут в коммит
@@ -140,6 +171,22 @@ index 0000000..fee889c
 ----
 git commit -m 'Add base jekyll configuration'
 ----
+Проверьте, что все изменения зафиксированы
+
+[source, shell]
+----
+git status
+----
+
+Вероятно, вы увидите
+
+[source, text]
+----
+On branch config
+nothing to commit, working tree clean
+----
+
+NOTE: Пустой working tree означает, что все изменения вошли в коммит.
 
 == Создайте новую ветку `config_theme` и переключитесь в неё
 
@@ -217,6 +264,32 @@ Automatic merge failed; fix conflicts and then commit the result.
 ----
 
 Это конфликт!
+
+Посмотрите, какие файлы конфликтуют
+
+[source, shell]
+----
+git status
+----
+
+Вы должны увидеть что-то такое
+
+[listing]
+----
+On branch config
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both added:      _config.yml
+
+no changes added to commit (use "git add" and/or "git commit -a")
+----
+
+NOTE: Git сообщает, что файл `_config.yml` был добавлен в обеих ветках (`both added`). После правки файла нужно выполнить `git add`, а чтобы отменить слияние — `git merge --abort`.
+
 
 == Разрешите конфликт
 
@@ -772,6 +845,7 @@ Date:   Fri Aug 18 16:41:03 2023 +0300
 
 `git config --global <имя опции> <значение>`:: Установить глобальные опции; опции `user.name` и `user.email` определяют, что в коммите будет указано про автора
 `git clone <URL репозитория>`:: Склонировать удалённый репозиторий на компьютер
+`git status`:: Показать состояние рабочего дерева и индекса: текущую ветку, изменённые, подготовленные к коммиту и неотслеживаемые файлы, а также состояние незавершённого слияния или перебазирования
 `git switch <имя ветки>`:: Переключиться на ветку с указанным именем
 `git switch -c <имя ветки>` или `git switch --create <имя ветки>`:: Создать ветку с указанным именем и переключиться на неё
 `git add <пути до файлов>`:: Добавить изменения в файле в индекс -- снимок рабочего дерева, содержимое которого войдёт в следующий коммит
